@@ -1,0 +1,358 @@
+{
+  "api": "https://api.tutkihallintoa.fi/valtiontalous/v1/budjettitaloudenTapahtumat",
+  "mart_not_updated": "budjettihaukka-gpt.valtiodata.analytics_fiscal_yearly_core_v1",
+  "row_count_before": 11258,
+  "row_count_after": 11505,
+  "sha256": "4df9f4e54050a0240fd2cc066d0e97d023757d1e718a1701afad42971a3cc25c",
+  "chapter_21_35_2023_before_eur": "83710357774.36",
+  "chapter_21_35_2023_after_eur": "89570555777.00",
+  "chapter_21_35_2023_difference_eur": "5860198002.64",
+  "restored_2023_moment_count": 433,
+  "energiaverotuki_2023_eur": "80774970.08",
+  "energiaverotuki_2025_eur": "47278679.2",
+  "expense_2025_eur": "89395809685.29",
+  "years": [
+    {
+      "year": 2007,
+      "expense_before_eur": "40360267032.57",
+      "expense_after_eur": "40362260092.53",
+      "revenue_signed_before_eur": "-42820251017.32",
+      "revenue_signed_after_eur": "-42820251017.32",
+      "chapter_21_35_before_eur": "38070349016.23",
+      "chapter_21_35_after_eur": "38070349016.23",
+      "balance_after_eur": "-1993059.96",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "-1993059.96"
+    },
+    {
+      "year": 2008,
+      "expense_before_eur": "43201113454.55",
+      "expense_after_eur": "43104277051.26",
+      "revenue_signed_before_eur": "-43955742246.34",
+      "revenue_signed_after_eur": "-44013137281.45",
+      "chapter_21_35_before_eur": "40852766424.26",
+      "chapter_21_35_after_eur": "40852766424.26",
+      "balance_after_eur": "154231438.40",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "154231438.40"
+    },
+    {
+      "year": 2009,
+      "expense_before_eur": "46516606990.12",
+      "expense_after_eur": "46649577502.52",
+      "revenue_signed_before_eur": "-37443525937.74",
+      "revenue_signed_after_eur": "-37549915406.56",
+      "chapter_21_35_before_eur": "44777862105.02",
+      "chapter_21_35_after_eur": "44777862105.02",
+      "balance_after_eur": "-26581043.58",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "-26581043.58"
+    },
+    {
+      "year": 2010,
+      "expense_before_eur": "48888003773.25",
+      "expense_after_eur": "48785864435.07",
+      "revenue_signed_before_eur": "-38184940481.23",
+      "revenue_signed_after_eur": "-38290736085.31",
+      "chapter_21_35_before_eur": "46895698819.95",
+      "chapter_21_35_after_eur": "46895698819.95",
+      "balance_after_eur": "207934942.26",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "207934942.26"
+    },
+    {
+      "year": 2011,
+      "expense_before_eur": "50512357771.54",
+      "expense_after_eur": "50646938924.55",
+      "revenue_signed_before_eur": "-42912605875.36",
+      "revenue_signed_after_eur": "-42996250094.20",
+      "chapter_21_35_before_eur": "48740378103.57",
+      "chapter_21_35_after_eur": "48740378103.57",
+      "balance_after_eur": "-50936934.17",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "-50936934.17"
+    },
+    {
+      "year": 2012,
+      "expense_before_eur": "53844996001.48",
+      "expense_after_eur": "54091365976.66",
+      "revenue_signed_before_eur": "-44648570724.77",
+      "revenue_signed_after_eur": "-44793147732.79",
+      "chapter_21_35_before_eur": "52227461938.24",
+      "chapter_21_35_after_eur": "52227461938.24",
+      "balance_after_eur": "-101792967.16",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "-101792967.16"
+    },
+    {
+      "year": 2013,
+      "expense_before_eur": "53640599908.55",
+      "expense_after_eur": "53734762129.30",
+      "revenue_signed_before_eur": "-45580019598.08",
+      "revenue_signed_after_eur": "-45809242191.31",
+      "chapter_21_35_before_eur": "51997309074.31",
+      "chapter_21_35_after_eur": "51997309074.31",
+      "balance_after_eur": "135060372.48",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "135060372.48"
+    },
+    {
+      "year": 2014,
+      "expense_before_eur": "54103136254.87",
+      "expense_after_eur": "54184781905.36",
+      "revenue_signed_before_eur": "-46512996467.05",
+      "revenue_signed_after_eur": "-46803608222.43",
+      "chapter_21_35_before_eur": "52471527354.98",
+      "chapter_21_35_after_eur": "52471527354.98",
+      "balance_after_eur": "208966104.89",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "208966104.89"
+    },
+    {
+      "year": 2015,
+      "expense_before_eur": "54137274232.87",
+      "expense_after_eur": "54375117333.00",
+      "revenue_signed_before_eur": "-47667185589.60",
+      "revenue_signed_after_eur": "-47906101099.15",
+      "chapter_21_35_before_eur": "52845028759.63",
+      "chapter_21_35_after_eur": "52845028759.63",
+      "balance_after_eur": "1072409.42",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "1072409.42"
+    },
+    {
+      "year": 2016,
+      "expense_before_eur": "53207500736.69",
+      "expense_after_eur": "53906769003.92",
+      "revenue_signed_before_eur": "-48543388558.79",
+      "revenue_signed_after_eur": "-48786612687.26",
+      "chapter_21_35_before_eur": "52386250125.47",
+      "chapter_21_35_after_eur": "52386250125.47",
+      "balance_after_eur": "-456044138.76",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "-456044138.76"
+    },
+    {
+      "year": 2017,
+      "expense_before_eur": "50311140151.67",
+      "expense_after_eur": "50573256359.54",
+      "revenue_signed_before_eur": "-46677122187.45",
+      "revenue_signed_after_eur": "-46917945614.92",
+      "chapter_21_35_before_eur": "49229753411.36",
+      "chapter_21_35_after_eur": "49229753411.36",
+      "balance_after_eur": "-21292780.40",
+      "six_rows": 14,
+      "coverage_status": [
+        "unverified"
+      ],
+      "is_complete_year": [
+        "false"
+      ],
+      "balance_before_eur": "-21292780.40"
+    },
+    {
+      "year": 2018,
+      "expense_before_eur": "54547613772.09",
+      "expense_after_eur": "54768875113.90",
+      "revenue_signed_before_eur": "-52659499225.72",
+      "revenue_signed_after_eur": "-52932133319.36",
+      "chapter_21_35_before_eur": "53618721472.73",
+      "chapter_21_35_after_eur": "53618721472.73",
+      "balance_after_eur": "51372751.83",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "51372751.83"
+    },
+    {
+      "year": 2019,
+      "expense_before_eur": "51574316060.62",
+      "expense_after_eur": "51611395860.75",
+      "revenue_signed_before_eur": "-48212527098.03",
+      "revenue_signed_after_eur": "-48491402145.37",
+      "chapter_21_35_before_eur": "50399250957.03",
+      "chapter_21_35_after_eur": "50399250957.03",
+      "balance_after_eur": "241795247.21",
+      "six_rows": 14,
+      "coverage_status": [
+        "unverified"
+      ],
+      "is_complete_year": [
+        "false"
+      ],
+      "balance_before_eur": "241795247.21"
+    },
+    {
+      "year": 2020,
+      "expense_before_eur": "63548207722.40",
+      "expense_after_eur": "63547633901.20",
+      "revenue_signed_before_eur": "-48852317307.06",
+      "revenue_signed_after_eur": "-49113754485.23",
+      "chapter_21_35_before_eur": "62644859881.07",
+      "chapter_21_35_after_eur": "62644859881.07",
+      "balance_after_eur": "262010999.37",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "262010999.37"
+    },
+    {
+      "year": 2021,
+      "expense_before_eur": "63113453893.98",
+      "expense_after_eur": "63597629822.52",
+      "revenue_signed_before_eur": "-55060991837.84",
+      "revenue_signed_after_eur": "-55292970711.00",
+      "chapter_21_35_before_eur": "62810113558.18",
+      "chapter_21_35_after_eur": "62810113558.18",
+      "balance_after_eur": "-252197055.38",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "-252197055.38"
+    },
+    {
+      "year": 2022,
+      "expense_before_eur": "66923476511.24",
+      "expense_after_eur": "66996141246.98",
+      "revenue_signed_before_eur": "-59237244520.04",
+      "revenue_signed_after_eur": "-59381586006.63",
+      "chapter_21_35_before_eur": "66155874249.77",
+      "chapter_21_35_after_eur": "66155874249.77",
+      "balance_after_eur": "71676750.85",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "71676750.85"
+    },
+    {
+      "year": 2023,
+      "expense_before_eur": "85639322015.25",
+      "expense_after_eur": "91893358305.65",
+      "revenue_signed_before_eur": "-66191088300.05",
+      "revenue_signed_after_eur": "-71329235393.91",
+      "chapter_21_35_before_eur": "83710357774.36",
+      "chapter_21_35_after_eur": "89570555777.00",
+      "balance_after_eur": "263763683.74",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "-229105133.94"
+    },
+    {
+      "year": 2024,
+      "expense_before_eur": "87029205203.03",
+      "expense_after_eur": "86763948885.11",
+      "revenue_signed_before_eur": "-73239326218.17",
+      "revenue_signed_after_eur": "-73297315415.29",
+      "chapter_21_35_before_eur": "83557528140.07",
+      "chapter_21_35_after_eur": "83557528140.07",
+      "balance_after_eur": "323245515.04",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "323245515.04"
+    },
+    {
+      "year": 2025,
+      "expense_before_eur": "89474331446.64",
+      "expense_after_eur": "89395809685.29",
+      "revenue_signed_before_eur": "-75438494180.81",
+      "revenue_signed_after_eur": "-75485772860.01",
+      "chapter_21_35_before_eur": "86383124786.13",
+      "chapter_21_35_after_eur": "86383124786.13",
+      "balance_after_eur": "125800440.55",
+      "six_rows": 14,
+      "coverage_status": [
+        "complete"
+      ],
+      "is_complete_year": [
+        "true"
+      ],
+      "balance_before_eur": "125800440.55"
+    }
+  ]
+}
