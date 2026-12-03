@@ -10,7 +10,7 @@
   },
   "headline": {
     "included_eur": 31866506818.34,
-    "expense_eur": 89474331446.64,
+    "expense_eur": 89395809685.29,
     "hva_excluded_eur": 26252114400.66,
     "discretionary_eur": 6982625051.25,
     "moment_count": 119,
@@ -872,7 +872,7 @@
       "authority_fi": "Valtiovarainministeriö",
       "agency_id": "vm",
       "agency_fi": "Valtiovarainministeriö",
-      "agency_note": "Verotuki, ei menomomentin maksatus",
+      "agency_note": "Menomomentti ja verotuki",
       "family": "yritykset_energia_tki",
       "family_fi": "Yritykset, energia ja TKI",
       "nominal_eur": 47278679.2
@@ -2351,7 +2351,7 @@
     {
       "id": "vm",
       "label_fi": "Valtiovarainministeriö",
-      "note": "Verotuki, ei menomomentin maksatus",
+      "note": "Menomomentti ja verotuki",
       "nominal_eur": 87007645.87,
       "moment_count": 4
     },

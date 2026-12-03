@@ -1,6 +1,6 @@
 {
   "dataset_id": "liberaali_historiallinen_vastelaskelma_inputs_v1",
-  "generated_at": "2026-08-23T09:04:47.929763+00:00",
+  "generated_at": "2026-12-03T08:40:00+00:00",
   "year_from": 2007,
   "year_to": 2025,
   "project": "budjettihaukka-gpt",
@@ -35,9 +35,9 @@
   "files": [
     {
       "path": "data/reference/liberaali_vaihtoehtobudjetti/historical_inputs/budjettihaukka_actual_by_moment_2007_2025.csv",
-      "row_count": 11258,
-      "sha256": "1eab74cb4d26e52f450f524f31274e4468b7853f4ab5886e41cfb475e38a4a4c",
-      "bytes": 1789532
+      "row_count": 11505,
+      "sha256": "4df9f4e54050a0240fd2cc066d0e97d023757d1e718a1701afad42971a3cc25c",
+      "bytes": 1827702
     },
     {
       "path": "data/reference/liberaali_vaihtoehtobudjetti/historical_inputs/budjettihaukka_macro_2007_2025.csv",
@@ -49,6 +49,7 @@
   "source_notes": [
     "Toteumat ovat Valtiokonttorin kuukausiaineistosta rakennettua Budjettihaukan vuosimarttia.",
     "Makrosarjat ovat Budjettihaukkaan jäädytettyjä Tilastokeskuksen virallisia sarjoja.",
-    "Talousarviotalouden toteuma ja valtionhallinnon EDP-velka ovat eri tilastokehikkoja."
+    "Talousarviotalouden toteuma ja valtionhallinnon EDP-velka ovat eri tilastokehikkoja.",
+    "Paikallinen korjaus 3.12.2026 Valtiokonttorin avoimesta rajapinnasta: maaliskuun 2023 nettokertymä palautettiin (pääluokat 21–35 yhteensä 5 860 198 002,64 €), coverage_status ja is_complete_year pitävät vuoden 2023 täytenä vasta tämän jälkeen. Vuosia 2017 ja 2019 ei ole vahvistettu samalla kuukausitarkistuksella, joten ne on merkitty unverified eikä niitä ole täydennetty. Momentti 28.91.41 on menomomentti (verotukiluonne säilyy tunnisteessa). 6-alkuiset ei ole budjettimomentti vaan tase- ja kulutilien kooste (fiscal_side=balance_account), jaettu hallinnonaloittain. BigQuery-marttia analytics_fiscal_yearly_core_v1 ei ole korjattu, eikä vuotta 2026 ole lisätty."
   ]
 }
