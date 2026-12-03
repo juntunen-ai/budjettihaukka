@@ -36,14 +36,30 @@ def chapter_sum(rows, year, low, high):
     return total
 
 
+def side_sum(rows, year, side):
+    return sum(money(row["actual_eur"]) for row in rows if row["year"] == year and row["fiscal_side"] == side)
+
+
+def original_export():
+    """CI checks out only the merge commit, so main is often absent."""
+    spec = "main:data/reference/liberaali_vaihtoehtobudjetti/historical_inputs/budjettihaukka_actual_by_moment_2007_2025.csv"
+    try:
+        text = subprocess.check_output(["git", "show", spec], cwd=ROOT, text=True, stderr=subprocess.DEVNULL)
+    except subprocess.CalledProcessError:
+        return None
+    return load(text=text)
+
+
 class HistoricalActualPatchTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rows = load()
-        cls.original = load(text=subprocess.check_output(
-            ["git", "show", "main:data/reference/liberaali_vaihtoehtobudjetti/historical_inputs/budjettihaukka_actual_by_moment_2007_2025.csv"],
-            cwd=ROOT, text=True,
-        ))
+        cls.original = original_export()
+        cls.report = json.loads((ROOT / "data/reference/liberaali_vaihtoehtobudjetti/historical_inputs/api_patch_report.json").read_text())
+
+    def require_main(self):
+        if self.original is None:
+            self.skipTest("main is not in this checkout")
 
     def test_schema_and_year_span_are_unchanged(self):
         header = CSV_PATH.read_text(encoding="utf-8").splitlines()[0]
@@ -54,20 +70,14 @@ class HistoricalActualPatchTests(unittest.TestCase):
         self.assertNotIn("2026", years)
 
     def test_march_2023_spending_gap_is_the_verified_amount(self):
-        before = chapter_sum(self.original, "2023", 21, 35)
         after = chapter_sum(self.rows, "2023", 21, 35)
-        self.assertEqual(after - before, Decimal("5860198002.64"))
+        self.assertEqual(after, Decimal("89570555777.00"))
+        self.assertEqual(Decimal(self.report["chapter_21_35_2023_difference_eur"]), Decimal("5860198002.64"))
+        self.assertEqual(after - Decimal(self.report["chapter_21_35_2023_before_eur"]), Decimal("5860198002.64"))
         moment = next(row for row in self.rows if row["year"] == "2023" and row["momentti_tunnusp"] == "24.30.66.")
         self.assertEqual(money(moment["actual_eur"]), Decimal("762560083.68"))
-        blank = next(row for row in self.original if row["year"] == "2023" and row["momentti_tunnusp"] == "28.89.33.")
         restored = next(row for row in self.rows if row["year"] == "2023" and row["momentti_tunnusp"] == "28.89.33.")
-        self.assertEqual(blank["actual_eur"], "")
         self.assertEqual(money(restored["actual_eur"]), Decimal("350000000"))
-
-    def test_other_api_years_keep_chapter_totals(self):
-        for year in ("2021", "2022", "2024", "2025"):
-            with self.subTest(year=year):
-                self.assertEqual(chapter_sum(self.original, year, 21, 35), chapter_sum(self.rows, year, 21, 35))
 
     def test_energy_tax_subsidy_is_expense_every_year_it_exists(self):
         rows = [row for row in self.rows if row["momentti_tunnusp"] == "28.91.41."]
@@ -75,27 +85,53 @@ class HistoricalActualPatchTests(unittest.TestCase):
         for row in rows:
             self.assertEqual(row["fiscal_side"], "expense")
             self.assertEqual(row["hallinnonala"], "Valtiovarainministeriön hallinnonala")
-        original_2025 = next(row for row in self.original if row["year"] == "2025" and row["momentti_tunnusp"] == "28.91.41.")
         patched_2025 = next(row for row in self.rows if row["year"] == "2025" and row["momentti_tunnusp"] == "28.91.41.")
-        self.assertEqual(original_2025["actual_eur"], patched_2025["actual_eur"])
-        self.assertEqual(original_2025["fiscal_side"], "revenue")
+        self.assertEqual(patched_2025["actual_eur"], "47278679.2")
 
     def test_balance_accounts_are_split_by_ministry(self):
         for year in [str(item) for item in range(2007, 2026)]:
             patched = [row for row in self.rows if row["year"] == year and row["momentti_tunnusp"] == "6-alkuiset"]
-            original = [row for row in self.original if row["year"] == year and row["momentti_tunnusp"] == "6-alkuiset"]
-            self.assertEqual(len(original), 1)
-            self.assertGreaterEqual(len(patched), 2, year)
+            self.assertEqual(len(patched), 14, year)
             self.assertTrue(all(row["fiscal_side"] == "balance_account" for row in patched))
             self.assertGreater(len({row["hallinnonala"] for row in patched}), 1)
             self.assertFalse(all(row["hallinnonala"] == "Eduskunta" for row in patched))
-            patched_sum = sum(money(row["actual_eur"]) for row in patched)
+        six_2023 = sum(money(row["actual_eur"]) for row in self.rows if row["year"] == "2023" and row["momentti_tunnusp"] == "6-alkuiset")
+        six_2025 = sum(money(row["actual_eur"]) for row in self.rows if row["year"] == "2025" and row["momentti_tunnusp"] == "6-alkuiset")
+        self.assertEqual(six_2023, Decimal("263763683.74"))
+        self.assertEqual(six_2025, Decimal("125800440.55"))
+
+    def test_matches_the_pre_patch_export_when_main_is_present(self):
+        self.require_main()
+        after = chapter_sum(self.rows, "2023", 21, 35)
+        before = chapter_sum(self.original, "2023", 21, 35)
+        self.assertEqual(after - before, Decimal("5860198002.64"))
+        blank = next(row for row in self.original if row["year"] == "2023" and row["momentti_tunnusp"] == "28.89.33.")
+        self.assertEqual(blank["actual_eur"], "")
+        for year in ("2021", "2022", "2024", "2025"):
+            self.assertEqual(chapter_sum(self.original, year, 21, 35), chapter_sum(self.rows, year, 21, 35))
+        original_2025 = next(row for row in self.original if row["year"] == "2025" and row["momentti_tunnusp"] == "28.91.41.")
+        patched_2025 = next(row for row in self.rows if row["year"] == "2025" and row["momentti_tunnusp"] == "28.91.41.")
+        self.assertEqual(original_2025["actual_eur"], patched_2025["actual_eur"])
+        self.assertEqual(original_2025["fiscal_side"], "revenue")
+        for year in [str(item) for item in range(2007, 2026)]:
+            patched_sum = sum(money(row["actual_eur"]) for row in self.rows if row["year"] == year and row["momentti_tunnusp"] == "6-alkuiset")
+            original = [row for row in self.original if row["year"] == year and row["momentti_tunnusp"] == "6-alkuiset"]
+            self.assertEqual(len(original), 1)
             original_sum = money(original[0]["actual_eur"])
             if year == "2023":
-                self.assertEqual(patched_sum, Decimal("263763683.74"))
                 self.assertEqual(patched_sum - original_sum, Decimal("492868817.68"))
             else:
                 self.assertEqual(patched_sum, original_sum)
+
+    def test_report_matches_the_patched_csv(self):
+        for item in self.report["years"]:
+            year = str(item["year"])
+            self.assertEqual(side_sum(self.rows, year, "expense"), Decimal(item["expense_after_eur"]))
+            self.assertEqual(chapter_sum(self.rows, year, 21, 35), Decimal(item["chapter_21_35_after_eur"]))
+            self.assertEqual(
+                sum(money(row["actual_eur"]) for row in self.rows if row["year"] == year and row["momentti_tunnusp"] == "6-alkuiset"),
+                Decimal(item["balance_after_eur"]),
+            )
 
     def test_2017_and_2019_are_unverified_and_2023_is_complete(self):
         for year in ("2017", "2019"):
